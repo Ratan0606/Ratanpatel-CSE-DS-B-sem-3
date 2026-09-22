@@ -1,14 +1,30 @@
-console.log('1: start(sync)');
-setTimeout(() => {
-    console.log('2: setTimeout(macrotask-timers phase)');
-}, 0);
-setImmediate(() => {
-    console.log('3: setImmediate(macrotask-check phase)');
+const http = require('http');
+
+const server = http.createServer((req, res) => {
+
+    if(req.url==='/'){
+        res.end('home page');
+    }
+
+    else if(req.url==='/about'){
+        res.end('about page');
+    }
+
+    else if(req.url==='/students'){
+        res.end('students page');
+    }
+    else if(req.url=== '/contact'){
+        res.end('contact page');
+    }
+    else if(req.url==='/error'){
+        res.statusCode=500;
+        res.end('error page');
+    }
+    else{
+        res.statusCode=404;
+        res.end('page not found');
+    }
 });
-process.nextTick(() => {
-    console.log('4: process.nextTick( highest priority microtask)');
+server.listen(3000,()=>{
+    console.log('server is running on http://localhost:3000');
 });
-Promise.resolve().then(() => {
-    console.log('5: promise.then(microtask)');
-});
-console.log('6: end(sync)');
